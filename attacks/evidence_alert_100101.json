@@ -1,0 +1,50 @@
+{
+  "_index": "wazuh-alerts-4.x-2026.11.03",
+  "_id": "GHr8oaEBB61LxZtPoC8T",
+  "_source": {
+    "timestamp": "2026-11-03T22:17:22.499+0700",
+    "rule": {
+      "id": "100101",
+      "level": 15,
+      "description": "SOC: LSASS Memory Dumping or Mimikatz Activity Detected (T1003.001)",
+      "groups": ["windows", "sysmon", "process_creation"],
+      "mitre": {
+        "id": ["T1003.001"],
+        "tactic": ["Credential Access"],
+        "technique": ["LSASS Memory"]
+      }
+    },
+    "agent": {
+      "id": "001",
+      "name": "Windows-Victim",
+      "ip": "192.168.170.140"
+    },
+    "manager": {
+      "name": "ubuntu-server"
+    },
+    "data": {
+      "win": {
+        "system": {
+          "eventID": "1",
+          "channel": "Microsoft-Windows-Sysmon/Operational",
+          "computer": "DESKTOP-03JSQL8",
+          "severityValue": "INFORMATION",
+          "systemTime": "2026-11-03T15:17:21.1215203Z"
+        },
+        "eventdata": {
+          "utcTime": "2026-11-03 15:17:21.119",
+          "processId": "7460",
+          "image": "C:\\Windows\\System32\\rundll32.exe",
+          "commandLine": "\"C:\\WINDOWS\\system32\\rundll32.exe\" C:\\Windows\\System32\\comsvcs.dll MiniDump 708 C:\\Tools\\lsass_dump.dmp full",
+          "currentDirectory": "C:\\WINDOWS\\system32\\",
+          "user": "DESKTOP-03JSQL8\\vinh",
+          "integrityLevel": "High",
+          "hashes": "MD5=5A43032AEBD51583832EF3E96F5C81DA,SHA256=076592CA1957F8F357CC201F0015072C612F5770AD7DE85F87F254253C754DD7,IMPHASH=F207A867D6098266EE63A3CA677EB0FF",
+          "parentProcessId": "4012",
+          "parentImage": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+          "parentCommandLine": "\"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\""
+        }
+      }
+    }
+  }
+}

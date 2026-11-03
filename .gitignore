@@ -1,0 +1,33 @@
+# Local credentials and installation artifacts
+Passadmin.txt
+lệnh quên pass.txt
+wazuh-install-files.tar
+wazuh-passwords.txt
+.env
+.env.*
+
+# Private keys and certificates
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Local logs and captures
+*.log
+*.evtx
+*.pcap
+*.pcapng
+*.dmp
+
+# Backup and Word report files
+*.docx
+
+# Local notes and non-code project artifacts
+Detection Engineering with Wazuh & Sigma Rules.txt
+docs/images/project_summary_cv.png
+docs/images/13_defender_toast_notification.png
+scripts/build_word_report.py
+scripts/enrich_word_report.py
+scripts/add_atomic_evidence.py
+scripts/add_defender_evidence.py
+scripts/add_json_artifact.py

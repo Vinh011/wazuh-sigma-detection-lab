@@ -1,0 +1,36 @@
+title: LSASS Memory Dumping via Mimikatz / ProcDump / comsvcs Patterns
+id: efae3b8a-9284-48f8-a00d-ebf7e8a9f022
+status: experimental
+description: Phát hiện việc kết xuất bộ nhớ của tiến trình LSASS bằng cách sử dụng Mimikatz, ProcDump hoặc rundll32 comsvcs.dll dựa trên tham số dòng lệnh đặc trưng.
+references:
+  - https://attack.mitre.org/techniques/T1003/001/
+author: Detection Engineering Team
+date: 2026/07/17
+modified: 2026/11/03
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  selection_command:
+    CommandLine|contains:
+      - 'sekurlsa::'
+      - 'lsadump::'
+      - 'crypto::'
+      - 'privilege::debug'
+      - 'kerberos::'
+      - 'token::'
+  selection_tools:
+    CommandLine|contains:
+      - 'procdump'
+      - 'comsvcs.dll'
+  selection_target:
+    CommandLine|contains:
+      - 'lsass'
+      - 'MiniDump'
+  condition: selection_command or (selection_tools and selection_target)
+falsepositives:
+  - Hoạt động điều tra sự cố số (Digital Forensics) được thực hiện bởi quản trị viên hệ thống.
+level: critical
+tags:
+  - attack.credential_access
+  - attack.t1003.001

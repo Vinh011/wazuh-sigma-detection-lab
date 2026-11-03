@@ -1,0 +1,35 @@
+title: Disable Windows Defender Features
+id: bc395f1a-b605-4f36-8a9d-b873d6238b7e
+status: experimental
+description: Phát hiện việc tắt các chức năng bảo vệ của Windows Defender qua lệnh PowerShell hoặc Registry nhằm vô hiệu hóa cơ chế phòng thủ của hệ thống.
+references:
+  - https://attack.mitre.org/techniques/T1562/001/
+author: Detection Engineering Team
+date: 2026/07/17
+modified: 2026/11/03
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  selection_powershell_cmd:
+    CommandLine|contains:
+      - 'Set-MpPreference'
+  selection_powershell_params:
+    CommandLine|contains:
+      - 'DisableRealtimeMonitoring $true'
+      - 'DisableBehaviorMonitoring $true'
+      - 'DisableIOAVProtection $true'
+      - 'DisablePrivacyMode $true'
+  selection_registry:
+    CommandLine|contains:
+      - 'Microsoft\Windows Defender'
+    CommandLine|contains|all:
+      - 'DisableAntiSpyware'
+      - '1'
+  condition: (selection_powershell_cmd and selection_powershell_params) or selection_registry
+falsepositives:
+  - Quản trị viên tắt Defender thủ công để cài đặt phần mềm đặc thù hoặc cấu hình môi trường test biệt lập.
+level: high
+tags:
+  - attack.defense_evasion
+  - attack.t1562.001
