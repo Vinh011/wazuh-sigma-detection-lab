@@ -100,7 +100,7 @@ flowchart TD
         WA["Wazuh Agent v4.9.2<br/>(WazuhSvc)"]
         
         AT -->|1. Sinh tiến trình tấn công thật| SY
-        SY -->|2. Ghi nhận Event ID 1 (Process Create)| EV["Event Channel:<br/>Microsoft-Windows-Sysmon/Operational"]
+        SY -->|"2. Ghi nhận Event ID 1 (Process Create)"| EV["Event Channel:<br/>Microsoft-Windows-Sysmon/Operational"]
         EV -->|3. Đọc qua Windows Event Log API| WA
     end
 
@@ -110,7 +110,7 @@ flowchart TD
         WD["Wazuh Dashboard<br/>Trực quan hóa Threat Hunting & ATT&CK"]
         FB["Filebeat Forwarder"]
         
-        WA -->|4. Forward Telemetry (Cổng TCP 1514 - TLS)| WM
+        WA -->|"4. Forward Telemetry (Cổng TCP 1514 - TLS)"| WM
         WM -->|5. Khớp Rule -> Alert Event JSON| FB
         FB -->|6. Bulk Index| WI
         WI -->|7. Query & Visualize| WD

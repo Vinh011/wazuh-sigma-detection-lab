@@ -18,7 +18,7 @@ flowchart TD
         
         AT -->|Sinh tiến trình| SY
         ART -->|Tự động hóa kịch bản APT| SY
-        SY -->|Ghi nhận Event ID 1 (Process Create)| EV["Event Channel:<br/>Microsoft-Windows-Sysmon/Operational"]
+        SY -->|"Ghi nhận Event ID 1 (Process Create)"| EV["Event Channel:<br/>Microsoft-Windows-Sysmon/Operational"]
         EV -->|Đọc qua eventchannel API| WA
     end
 
@@ -28,7 +28,7 @@ flowchart TD
         WD["Wazuh Dashboard<br/>Threat Hunting & Trực quan hóa"]
         FB["Filebeat Forwarder"]
         
-        WA -->|Forward Telemetry (Port 1514/TCP)| WM
+        WA -->|"Forward Telemetry (Port 1514/TCP)"| WM
         WM -->|Trùng khớp Rule -> Alert JSON| FB
         FB -->|Đẩy log| WI
         WI -->|Truy vấn hiển thị| WD
